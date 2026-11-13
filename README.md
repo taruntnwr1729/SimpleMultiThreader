@@ -11,10 +11,10 @@ a fixed number of Pthreads, waits for them, and prints the elapsed time.
 
 | Item | Value |
 |---|---|
-| Group ID | `<<FILL IN: group ID>>` |
-| Member 1 | `<<FILL IN: name, roll number>>` |
-| Member 2 | `<<FILL IN: name, roll number>>` |
-| Private GitHub repository | `<<FILL IN: link to your PRIVATE repo>>` |
+| Group ID | `67` |
+| Member 1 | `Tarun Tanwar 2025514` |
+| Member 2 | `Parth Sugandh 2025367` |
+| Private GitHub repository | `https://github.com/taruntnwr1729/SimpleMultiThreader` |
 
 A per-member breakdown of contributions is in `DESIGN.md`.
 
