@@ -1,27 +1,7 @@
 #ifndef SIMPLE_MULTITHREADER_H
 #define SIMPLE_MULTITHREADER_H
 
-/*
- * SimpleMultithreader: a header-only, Pthread-based parallel_for library.
- *
- * Design summary
- * --------------
- * Both parallel_for variants (1D and 2D) are reduced to the same problem:
- * "run a linear iteration space [0, total) on numThreads threads".
- *
- *   1. The caller-specific loop (1D or 2D) is wrapped in a RangeFn, a
- *      std::function that executes the iterations in [begin, end).
- *   2. run_parallel() splits [0, total) into numThreads contiguous,
- *      near-equal chunks (the first total % numThreads chunks get one
- *      extra iteration).
- *   3. numThreads-1 Pthreads are created for chunks 1..numThreads-1, and the
- *      calling (main) thread executes chunk 0 itself, so the total number of
- *      threads of execution is exactly numThreads.
- *   4. All Pthreads are joined before returning (no thread pool), and the
- *      elapsed time of the whole call is printed.
- *
- * Only Pthreads are used for threading (no std::thread / std::async).
- */
+
 
 #include <iostream>
 #include <list>
@@ -35,9 +15,7 @@
 #include <vector>
 #include <pthread.h>
 
-/* ------------------------------------------------------------------------- *
- *  Internal implementation details (not part of the public API)
- * ------------------------------------------------------------------------- */
+
 namespace smt_detail {
 
 /* Executes the iterations with linear indices in [begin, end). */
@@ -130,9 +108,7 @@ inline void run_parallel(long long total, int numThreads, const RangeFn &fn) {
 
 } /* namespace smt_detail */
 
-/* ------------------------------------------------------------------------- *
- *  Public API
- * ------------------------------------------------------------------------- */
+
 
 /*
  * One-dimensional parallel for: executes lambda(i) for every i in
@@ -184,10 +160,7 @@ inline void parallel_for(int low1, int high1, int low2, int high2,
       });
 }
 
-/* ------------------------------------------------------------------------- *
- *  Provided driver: user programs define main(), which the macro at the very
- *  end of this file renames to user_main().
- * ------------------------------------------------------------------------- */
+
 int user_main(int argc, char **argv);
 
 /* Demonstration on how to pass lambda as parameter.
@@ -220,7 +193,7 @@ int main(int argc, char **argv) {
   int rc = user_main(argc, argv);
  
   auto /*name*/ lambda2 = [/*nothing captured*/]() {
-    std::cout<<"====== Hope you enjoyed CSE231(A) ======\n";
+    std::cout<<"====== ############### ======\n";
     /* you can have any number of statements inside this lambda body */
   };
   demonstration(lambda2);

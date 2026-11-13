@@ -1,9 +1,22 @@
-EXE=vector matrix
+CXX      = g++
+CXXFLAGS = -O3 -std=c++11 -Wall -Wextra -pthread
 
-all: clean $(EXE)
+# Builds vector, matrix, and test.cpp (if present)
+SRCS     = vector.cpp matrix.cpp $(wildcard test.cpp)
+EXE      = $(SRCS:.cpp=)
 
-%: %.cpp
-	g++ -O3 -std=c++11 -o $@ $^ -lpthread
+.PHONY: all run clean
+
+all: $(EXE)
+
+# $< compiles only the .cpp file while still tracking changes to the header
+%: %.cpp simple-multithreader.h
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+run: all
+	./vector
+	./matrix
+	@if [ -f ./test ]; then ./test; fi
 
 clean:
-	rm -rf $(EXE) 2>/dev/null
+	rm -f vector matrix test *.gch
