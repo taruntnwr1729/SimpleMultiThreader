@@ -16,7 +16,7 @@
 
 | Member | Roll no. | Contribution |
 |---|---|---|
-| `<<Tarun Tanwar` | `2025514` | `e.g. 1D parallel_for, chunking logic, error handling` |
+| `Tarun Tanwar` | `2025514` | `e.g. 1D parallel_for, chunking logic, error handling` |
 | `Parth Sugandh` | `2025367` | `e.g. 2D parallel_for, timing, testing, documentation` |
 
 ---
