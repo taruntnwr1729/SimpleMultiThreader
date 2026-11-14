@@ -20,7 +20,6 @@
 | `Parth Sugandh` | `2025367` | `e.g. 2D parallel_for, timing, testing, documentation` |
 
 ---
-
 ## 2. Goal and constraints
 
 Programmers who use Pthreads directly have to write a lot of boilerplate:
