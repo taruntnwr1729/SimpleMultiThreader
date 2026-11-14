@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Group ID | `67` |
-| Private GitHub repository | `` |
+| Private GitHub repository | `https://github.com/taruntnwr1729/SimpleMultiThreader` |
 
 ---
 
@@ -16,8 +16,8 @@
 
 | Member | Roll no. | Contribution |
 |---|---|---|
-| `<<FILL IN: Member 1>>` | `<<FILL IN>>` | `<<FILL IN: e.g. 1D parallel_for, chunking logic, error handling>>` |
-| `<<FILL IN: Member 2>>` | `<<FILL IN>>` | `<<FILL IN: e.g. 2D parallel_for, timing, testing, documentation>>` |
+| `<<Tarun Tanwar` | `2025514` | `e.g. 1D parallel_for, chunking logic, error handling` |
+| `Parth Sugandh` | `2025367` | `e.g. 2D parallel_for, timing, testing, documentation` |
 
 ---
 
