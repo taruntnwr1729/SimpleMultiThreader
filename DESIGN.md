@@ -4,8 +4,8 @@
 
 | Item | Value |
 |---|---|
-| Group ID | `<<FILL IN: group ID>>` |
-| Private GitHub repository | `<<FILL IN: link to your PRIVATE repo>>` |
+| Group ID | `67` |
+| Private GitHub repository | `` |
 
 ---
 
