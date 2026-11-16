@@ -128,12 +128,8 @@ inline void parallel_for(int low, int high, std::function<void(int)> &&lambda,
       });
 }
 
-/*
- * Two-dimensional parallel for: executes lambda(i, j) for every
- * i in [low1, high1) and j in [low2, high2) using 'numThreads' threads in
- * total. The (i, j) space is flattened in row-major order and split evenly,
- * so the work stays balanced even when the outer loop is short.
- */
+
+
 inline void parallel_for(int low1, int high1, int low2, int high2,
                          std::function<void(int, int)> &&lambda,
                          int numThreads) {
@@ -171,20 +167,17 @@ void demonstration(std::function<void()> && lambda) {
 }
 
 int main(int argc, char **argv) {
-  /* 
-   * Declaration of a sample C++ lambda function
-   * that captures variable 'x' by value and 'y'
-   * by reference. Global variables are by default
-   * captured by reference and are not to be supplied
-   * in the capture list. Only local variables must be 
-   * explicity captured if they are used inside lambda.
-   */
+  
   int x=5,y=1;
   // Declaring a lambda expression that accepts void type parameter
   auto /*name*/ lambda1 = /*capture list*/[/*by value*/ x, /*by reference*/ &y](void) {
     /* Any changes to 'x' will throw compilation error as x is captured by value */
     y = 5;
-    std::cout<<"====== Welcome to Assignment-"<<y<<" of the CSE231(A) ======\n";
+    std::cout<<"                                                       \n";
+    std::cout<<"================= Welcome to Assignment-"<<y<<"=====================\n";
+
+
+    std::cout<<"                                                       \n";
     /* you can have any number of statements inside this lambda body */
   };
   // Executing the lambda function
@@ -193,7 +186,8 @@ int main(int argc, char **argv) {
   int rc = user_main(argc, argv);
  
   auto /*name*/ lambda2 = [/*nothing captured*/]() {
-    std::cout<<"====== ############### ======\n";
+    std::cout<<"________________________________________________________\n";
+    std::cout<<"                                                        \n";
     /* you can have any number of statements inside this lambda body */
   };
   demonstration(lambda2);

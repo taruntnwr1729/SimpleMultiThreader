@@ -1,26 +1,6 @@
-/*
- * Extra correctness tests for SimpleMultithreader.
- * These are OUR OWN tests and are not part of the graded sample programs.
- *
- * Build (from the project root):
- *   g++ -O2 -std=c++11 -Wall -Wextra -o correctness_test \
- *       tests/correctness_test.cpp -lpthread
- * Run:
- *   ./correctness_test | grep -v "^parallel_for"
- *
- * What is verified
- *   1. 1D: every index in [low, high) runs exactly once (including empty
- *      ranges, ranges smaller than numThreads, non-zero/negative low).
- *   2. 2D: every (i, j) runs exactly once for many shapes and bounds.
- *   3. Exactly numThreads distinct threads execute the loop body, and the
- *      calling thread is one of them (requirement 2b).
- *   4. No thread outlives a parallel_for call, i.e. no thread pool
- *      (requirement 2c). Linux only (/proc/self/task).
- *   5. A reduction (sum of indices) gives the arithmetic-series result.
- *
- * NOTE: the header renames main() to user_main() (as in the provided
- * skeleton), so a plain 'int main' is used below, like the sample programs.
- */
+
+ //Extra correctness tests for SimpleMultithreader.
+
 #include "../simple-multithreader.h"
 #include <set>
 #include <vector>
